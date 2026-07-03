@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | SS Barokah</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 118, 110, 0.1);
+        }
+        .service-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card-hover:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            border-color: #006a63;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdc9c6;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#3e4947",
+                    "outline-variant": "#bdc9c6",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-fixed": "#9cf2e8",
+                    "tertiary-container": "#9c573a",
+                    "surface": "#f7f9fb",
+                    "on-primary-container": "#a3faef",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary": "#7f4025",
+                    "tertiary-fixed": "#ffdbce",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f4f6",
+                    "on-background": "#191c1e",
+                    "tertiary-fixed-dim": "#ffb598",
+                    "secondary": "#006c49",
+                    "on-surface": "#191c1e",
+                    "surface-container": "#eceef0",
+                    "on-secondary-fixed": "#002113",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline": "#6e7977",
+                    "on-secondary-container": "#00714d",
+                    "surface-tint": "#006a63",
+                    "primary-fixed-dim": "#80d5cb",
+                    "on-tertiary-fixed": "#370e00",
+                    "secondary-container": "#6cf8bb",
+                    "on-tertiary-container": "#ffe5db",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "inverse-surface": "#2d3133",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary": "#ffffff",
+                    "primary": "#005c55",
+                    "surface-bright": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#72361b",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#80d5cb",
+                    "primary-container": "#0f766e",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed-variant": "#00504a",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-padding-mobile": "64px",
+                    "stack-lg": "32px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "section-padding-desktop": "120px",
+                    "stack-sm": "8px",
+                    "base": "4px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed-dim/30">
+<!-- TopAppBar -->
+<nav class="bg-surface/80 dark:bg-on-background/80 backdrop-blur-md font-headline-lg text-headline-lg border-b border-outline-variant dark:border-on-surface-variant docked full-width top-0 sticky z-50 flex justify-between items-center px-gutter py-stack-md w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200">menu</button>
+<span class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary dark:text-primary-fixed">SS Barokah</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-primary font-bold font-label-md" href="#">Services</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Prices</a>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A premium, professional business profile avatar icon against a clean minimalist studio background. The style is modern and corporate with soft teal lighting reflecting the brand identity. High resolution, 4k detail, professional headshot look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTWTK0eZVBRMHZ64vX8xMPIBkAO3EZvyqLla_XE3fWzhZtvE1I7PqtRnBrBrQhz5GoLHVlPXQaSreHL7WwInhA1SVeVDleO5lnh8EvVWKFjII0lJON4powJjzMFv2suNNNjk1TLFrZTNcE-IPCKn7ONCXmyO-H7mR0H1SfKEPMjGHU6886vrVISOyqyoqCHmFrTsd4wxkLX-qyvutB2lAQfjUZxN8NfrN3D-M1WR_fTqIX1AJrxJRdQ"/>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-gutter py-stack-lg space-y-stack-lg pb-32">
+<!-- Upload File Section (Task Specific) -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container p-gutter text-on-primary-container flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-secondary-fixed-dim/20 rounded-full blur-3xl"></div>
+<div class="z-10 flex-1">
+<h2 class="font-headline-lg text-headline-lg mb-2">Print Langsung Tanpa Antri</h2>
+<p class="font-body-md text-body-md opacity-90 max-w-xl">Unggah dokumen Anda (PDF, DOCX, atau Gambar) sekarang. Pilih layanan dan ambil pesanan Anda saat sudah selesai.</p>
+</div>
+<div class="z-10 w-full md:w-auto">
+<label class="flex flex-col items-center justify-center w-full md:w-64 h-32 border-2 border-dashed border-on-primary-container/30 rounded-lg cursor-pointer bg-on-primary-container/10 hover:bg-on-primary-container/20 transition-all group">
+<div class="flex flex-col items-center justify-center pt-5 pb-6">
+<span class="material-symbols-outlined text-4xl mb-2 group-hover:scale-110 transition-transform">upload_file</span>
+<p class="font-label-md text-label-md">Upload File</p>
+</div>
+<input class="hidden" type="file"/>
+</label>
+</div>
+</section>
+<!-- Category Selection -->
+<div class="flex overflow-x-auto gap-4 py-2 custom-scrollbar no-scrollbar">
+<button class="flex-none px-6 py-3 rounded-full bg-primary text-on-primary font-label-md flex items-center gap-2 shadow-md">
+<span class="material-symbols-outlined">grid_view</span> Semua Layanan
+            </button>
+<button class="flex-none px-6 py-3 rounded-full bg-surface-container-high text-on-surface-variant font-label-md hover:bg-outline-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">print</span> Digital Print
+            </button>
+<button class="flex-none px-6 py-3 rounded-full bg-surface-container-high text-on-surface-variant font-label-md hover:bg-outline-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">auto_fix_high</span> Finishing
+            </button>
+<button class="flex-none px-6 py-3 rounded-full bg-surface-container-high text-on-surface-variant font-label-md hover:bg-outline-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">inventory_2</span> ATK
+            </button>
+<button class="flex-none px-6 py-3 rounded-full bg-surface-container-high text-on-surface-variant font-label-md hover:bg-outline-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">account_balance_wallet</span> PPOB
+            </button>
+</div>
+<!-- Service Catalog Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Category: Digital Print -->
+<div class="lg:col-span-3">
+<h3 class="font-headline-lg text-headline-lg border-l-4 border-primary pl-4 mb-stack-md">Digital Print & Photocopy</h3>
+</div>
+<!-- Card 1 -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col justify-between service-card-hover group">
+<div>
+<div class="w-12 h-12 bg-primary-container/20 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">file_copy</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg mb-2">Fotokopi High-Speed</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Fotokopi hitam putih atau warna dengan mesin Xerox produksi terbaru untuk hasil tajam dan presisi.</p>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">payments</span> Estimasi Harga
+                </button>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col justify-between service-card-hover group">
+<div>
+<div class="w-12 h-12 bg-primary-container/20 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">picture_as_pdf</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg mb-2">Print Dokumen A4/F4</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Print laser jet untuk tugas, laporan, atau skripsi. Mendukung kertas HVS 70-80gr dan kertas khusus lainnya.</p>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">payments</span> Estimasi Harga
+                </button>
+</div>
+<!-- Card 3 -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col justify-between service-card-hover group">
+<div>
+<div class="w-12 h-12 bg-primary-container/20 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">photo_prints</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg mb-2">Print Foto & Poster</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Cetak foto berkualitas tinggi hingga ukuran A3+ dengan kertas Glossy atau Silky Professional.</p>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">payments</span> Estimasi Harga
+                </button>
+</div>
+<!-- Category: Finishing -->
+<div class="lg:col-span-3 pt-stack-lg">
+<h3 class="font-headline-lg text-headline-lg border-l-4 border-tertiary pl-4 mb-stack-md">Finishing & Binding</h3>
+</div>
+<!-- Card 4 -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col justify-between service-card-hover group">
+<div>
+<div class="w-12 h-12 bg-tertiary-fixed/40 rounded-lg flex items-center justify-center text-tertiary mb-4 group-hover:bg-tertiary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">auto_stories</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg mb-2">Jilid Spiral & Mika</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Jilid profesional untuk modul, proposal, atau katalog bisnis dengan berbagai pilihan warna ring spiral.</p>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">payments</span> Estimasi Harga
+                </button>
+</div>
+<!-- Card 5 -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col justify-between service-card-hover group">
+<div>
+<div class="w-12 h-12 bg-tertiary-fixed/40 rounded-lg flex items-center justify-center text-tertiary mb-4 group-hover:bg-tertiary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">layers</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg mb-2">Laminating Panas</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Melindungi dokumen penting Anda dari air dan debu dengan plastik laminasi tebal berkualitas tinggi.</p>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">payments</span> Estimasi Harga
+                </button>
+</div>
+<!-- Category: PPOB -->
+<div class="lg:col-span-3 pt-stack-lg">
+<h3 class="font-headline-lg text-headline-lg border-l-4 border-secondary pl-4 mb-stack-md">PPOB & Top Up</h3>
+</div>
+<!-- Card 6 -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col justify-between service-card-hover group">
+<div>
+<div class="w-12 h-12 bg-secondary-container/30 rounded-lg flex items-center justify-center text-secondary mb-4 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">flash_on</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg mb-2">Token PLN & Tagihan</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Pembayaran tagihan listrik, air (PDAM), internet, dan cicilan leasing dengan proses cepat.</p>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">payments</span> Estimasi Harga
+                </button>
+</div>
+<!-- Card 7 -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col justify-between service-card-hover group">
+<div>
+<div class="w-12 h-12 bg-secondary-container/30 rounded-lg flex items-center justify-center text-secondary mb-4 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">smartphone</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg mb-2">Isi Pulsa & E-Wallet</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Top up saldo GoPay, OVO, Dana, ShopeePay, dan pengisian pulsa semua operator seluler.</p>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">payments</span> Estimasi Harga
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<div class="md:hidden bg-surface dark:bg-on-background fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-base pb-stack-sm pt-base border-t border-outline-variant shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary-fixed dark:text-on-primary-fixed rounded-full px-4 py-1 scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">print</span>
+<span class="font-label-sm text-label-sm">Services</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">icecream</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm">Prices</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-sm text-label-sm">Contact</span>
+</div>
+</div>
+<script>
+        // Simple entrance animation for cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';</script></body></html>

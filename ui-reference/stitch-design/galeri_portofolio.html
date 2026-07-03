@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery | SS Barokah</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#3e4947",
+                    "outline-variant": "#bdc9c6",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-fixed": "#9cf2e8",
+                    "tertiary-container": "#9c573a",
+                    "surface": "#f7f9fb",
+                    "on-primary-container": "#a3faef",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary": "#7f4025",
+                    "tertiary-fixed": "#ffdbce",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f4f6",
+                    "on-background": "#191c1e",
+                    "tertiary-fixed-dim": "#ffb598",
+                    "secondary": "#006c49",
+                    "on-surface": "#191c1e",
+                    "surface-container": "#eceef0",
+                    "on-secondary-fixed": "#002113",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline": "#6e7977",
+                    "on-secondary-container": "#00714d",
+                    "surface-tint": "#006a63",
+                    "primary-fixed-dim": "#80d5cb",
+                    "on-tertiary-fixed": "#370e00",
+                    "secondary-container": "#6cf8bb",
+                    "on-tertiary-container": "#ffe5db",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "inverse-surface": "#2d3133",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary": "#ffffff",
+                    "primary": "#005c55",
+                    "surface-bright": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#72361b",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#80d5cb",
+                    "primary-container": "#0f766e",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed-variant": "#00504a",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-padding-mobile": "64px",
+                    "stack-lg": "32px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "section-padding-desktop": "120px",
+                    "stack-sm": "8px",
+                    "base": "4px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .masonry-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-auto-rows: 200px;
+        gap: 1.5rem;
+      }
+      .masonry-item-tall { grid-row: span 2; }
+      .masonry-item-wide { grid-column: span 2; }
+      @media (max-width: 640px) {
+        .masonry-item-wide { grid-column: span 1; }
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(15, 118, 110, 0.1);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-on-background/80 backdrop-blur-md border-b border-outline-variant dark:border-on-surface-variant docked full-width top-0 sticky z-50 flex justify-between items-center px-gutter py-stack-md w-full">
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer hover:opacity-80 transition-opacity active:scale-95 duration-200">menu</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary dark:text-primary-fixed">SS Barokah</h1>
+</div>
+<div class="hidden md:flex gap-gutter items-center">
+<nav class="flex gap-stack-lg">
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-label-md text-primary font-bold" href="#">Gallery</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">SB</div>
+</div>
+<div class="md:hidden w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">SB</div>
+</header>
+<main class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<!-- Hero Section -->
+<section class="relative h-[400px] rounded-xl overflow-hidden mb-section-padding-mobile md:mb-section-padding-desktop group">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A wide-angle, cinematic interior shot of a modern, well-lit printing and stationery shop. High-end large-format digital printers and industrial binding machines are arranged neatly in a minimalist space. The atmosphere is professional and clean, using a palette of deep teals and soft whites. Soft morning light filters through large windows, creating a premium corporate aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRS9lSnHZqhwv66xVFEoyIGfUfs3ubf2IF8fdwNab_qVZzp6RC97OHwUCZWAEYOZr4Jt5L-P5FXRrRrLIbciUxZD1WH3g4QIs41eKjWxHgf-jpfYAoJpTOZqtnMaW8MtthE-FoZHbdHBI5500PYRXCYwzEoxJZwwX_WozOYy_r0K5b09am_Zvfj6XDbU-wHCYWjHvh-EPROeOk4-vNOs-9-Iz6etl-uEU07XICd4uX4j64zB2D9GDEHQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-on-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 flex flex-col justify-end h-full p-gutter pb-12">
+<span class="text-primary-fixed font-label-md mb-2">PRECISION &amp; QUALITY</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white max-w-2xl">Crafting Professional Impressions Since 2010.</h2>
+</div>
+</section>
+<!-- Gallery Tabs/Filter (Micro-interaction focus) -->
+<div class="flex flex-wrap gap-stack-md mb-stack-lg">
+<button class="px-gutter py-2 bg-primary text-white rounded-full font-label-md transition-all active:scale-95">All Works</button>
+<button class="px-gutter py-2 bg-surface-container border border-outline-variant text-on-surface-variant rounded-full font-label-md hover:border-primary transition-all active:scale-95">Interior</button>
+<button class="px-gutter py-2 bg-surface-container border border-outline-variant text-on-surface-variant rounded-full font-label-md hover:border-primary transition-all active:scale-95">Printing</button>
+<button class="px-gutter py-2 bg-surface-container border border-outline-variant text-on-surface-variant rounded-full font-label-md hover:border-primary transition-all active:scale-95">Finishing</button>
+</div>
+<!-- Masonry Grid Works -->
+<section class="masonry-grid mb-section-padding-mobile">
+<!-- Large Machine -->
+<div class="masonry-item-tall masonry-item-wide rounded-xl overflow-hidden glass-card group cursor-pointer relative shadow-sm hover:shadow-xl transition-all duration-300">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close-up high-resolution shot of a professional large-format digital printer in operation, spraying vibrant teal and cyan ink onto architectural blueprints. The machine's technical details are sharp and precise. The background is a blurred, clean corporate office environment. Lighting is bright and neutral, emphasizing a startup-tech atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXMJk97-tZyOugp1IuHnsUY4ZQ5EUdSUwxnagJZyLsj-4ET3Ty08gkM2d6N33CliIqGcxVnpq-qTrjIoiUepLQ5J00qtoUma_5U_-SmKfLdxxL4-p8MiiEpDpHTPsEHThBinyhFrz51NXs-w7XNuZGO6_QOogwPITf3uAdMGpTo87A5_2apGYkHYPqrLr_fQC9tfNk0HJpy-CMFgWSyZBwKbGSzXJwYNzGMaNc8eb_z69D2PLg6yT21A"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-gutter">
+<div class="bg-white/90 backdrop-blur-md p-stack-md rounded-lg w-full">
+<p class="font-label-md text-primary">Industrial Printing</p>
+<h3 class="font-headline-lg text-on-surface">Architectural Blueprints</h3>
+</div>
+</div>
+</div>
+<!-- Binding Work -->
+<div class="masonry-item-tall rounded-xl overflow-hidden glass-card group cursor-pointer relative shadow-sm hover:shadow-xl transition-all duration-300">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A stack of premium leather-bound corporate reports and thesis books arranged neatly on a wooden surface. The binding is gold-embossed with professional text. The background is a minimalist studio setting with soft side lighting highlighting the texture of the materials. Minimalist corporate colors like deep charcoal and ivory are dominant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfedleIP0Ra1VMmdWjptpyMIoH1JVlCbhwImLUSk8qZcBzu0AXbMvwVPQSVNdgTujuTs9Vz1lheez1P8g06xlqLHZKFNb3-uNgwblGmPYRiy0EVKEexJ6qcRJCyknbLPzK-HMYgT_EuLPgyyQ58vNG1NfXplowlkjU0F0WPzB8c9nAdT7SO_dENI1uOd93wGo_dhJDnDJDoxKfdv_mSQ1KR8wb0fhEvwjfJ7Ksltj0O1qn8g0HO6668Q"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-gutter">
+<div class="bg-white/90 backdrop-blur-md p-stack-md rounded-lg w-full">
+<p class="font-label-md text-primary">Finishing</p>
+<h3 class="font-headline-lg text-on-surface">Hardcover Binding</h3>
+</div>
+</div>
+</div>
+<!-- Shop Interior -->
+<div class="rounded-xl overflow-hidden glass-card group cursor-pointer relative shadow-sm hover:shadow-xl transition-all duration-300">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A photograph of the customer waiting area at SS Barokah shop. Minimalist seating, a clean white counter with a modern POS system, and organized stationery shelves in the background. The design is airy and Stripe-inspired with teal accents. The floor is polished concrete reflecting the soft overhead LED lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFzHxdnWh2tX_LjMI8vxKU4zkunpi696FNv0PmNzvpD8YHr1ZtMlVEvMuvmRt3XuAZrtDjtbyCgcDL_Uj-xwRp6sL_ljFTudI0F6H9iEbIFW1MiO9UrokUW9HbEYaIh_sF8GN77TRzLEbaStVhzGrH51PvJ1TjyLksbKqqkT4COBKd4LFlgTPUW3eD64dqRftBQ2QFpkFP_9n1taycZG2rEIBSa2cJed7ZXtkaLyFSDYtdFcMTdDxYpQ"/>
+</div>
+<!-- ATK Display -->
+<div class="rounded-xl overflow-hidden glass-card group cursor-pointer relative shadow-sm hover:shadow-xl transition-all duration-300">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Symmetric overhead shot of premium stationery items including fountain pens, organized notebooks, and architectural rulers. The items are laid out in a grid-like fashion on a clean white surface. Colors are muted with primary teal accents. Professional, high-end photography style for a stationery catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0zxcW-M6yrFOlfitpTifWMtuywS4zO2zvoWVfjMWnkFAkr4w_nfIvPHGDsvmLzWKiNhIfY4nkjiHSfgkwocXZEMBfAY3WoDoRpNhDZGGjYBG2OUXpv-NgXMovynq5DCLV7hSC-dlc22ugoEikqnPAWKw_JJpB-JsWHVX-r1UtyiOh9yIlFymXoVfphhhyxernaROwyXZaiSNIc_qo7LYWAyom2dZmNKXFE3ZMftKjKfoo0olbg8d_RA"/>
+</div>
+<!-- More Printing -->
+<div class="masonry-item-wide rounded-xl overflow-hidden glass-card group cursor-pointer relative shadow-sm hover:shadow-xl transition-all duration-300">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Detailed shot of a professional worker's hands operating a heavy-duty hydraulic paper cutter. The precision of the cut and the industrial nature of the machine are emphasized. The environment is a clean, modern workshop with focused task lighting and a professional corporate vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz5-KI0RFMqeWARu3M8BqX4forH-g_g-LtF43qduRqU2ESROyvI_SUOQJG3jvQccTbMWGjRHHPf9O8L4RLJgJHr0FedninUSISlb10-QU2f_Sla0fegeAkc7A1eomtKV-a1q-On9AT87XxFK8kwz710yjBtxcqlQKJ0jJYuqRhub6DWtQqM0iW-rVdOowxc2B4Yb2kI3HJ_EzAxQWyD8fDFDN0HcQR9l5lWw6W-1jgmSgiIEBGdl8-TA"/>
+</div>
+</section>
+<!-- Testimoni Pelanggan Section -->
+<section class="py-stack-lg">
+<div class="flex items-center justify-between mb-stack-lg">
+<div>
+<h2 class="font-headline-xl text-on-surface">Testimoni Pelanggan</h2>
+<p class="text-on-surface-variant mt-2 max-w-xl">Apa kata mereka tentang pengalaman profesional di SS Barokah.</p>
+</div>
+<div class="hidden md:flex gap-stack-md">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-low p-gutter rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex items-center gap-stack-md mb-stack-md">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a young entrepreneur in a modern office setting. She is smiling warmly at the camera. The background is a softly blurred modern workspace with warm natural lighting and plants. Professional, corporate, and trustworthy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLAjy55O6S7hUPIUYDQ_gkK0BKe73U3GkKo_6wMJP6RAZj2ijDGoVQgz1t-cnJAwyDGxLR8DPjmHrqTY7Na13CWZ--x86Gg4ekY0QEl8SPDYOnfe4acjwSJ0NeO5vl3BPF-95sGe45j5ej9m23qSv0S83ZhgajfcOYq1GKoH8VFoEEnW_T5uvC0LlXuIduuVH2ORiFqLHrg4jKi_i8sz08YgauDG78zvrTbhFkZEgQu2sn6E8a4n0hMA"/>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Siti Rahayu</h4>
+<p class="text-xs text-on-surface-variant">Arsitek Utama</p>
+</div>
+</div>
+<div class="flex text-primary mb-stack-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant font-body-md leading-relaxed italic">"Hasil cetak blueprint-nya sangat presisi dan cepat. Pelayanan profesional dan harganya sangat kompetitif untuk kualitas sebagus ini."</p>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-low p-gutter rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex items-center gap-stack-md mb-stack-md">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male university student in a casual but clean collegiate look, holding a stack of books. He is standing in a brightly lit library or campus corridor. The image exudes reliability and success, with high-key lighting and a soft focus background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH873QAgR4JL0uczCrcB-7WE5gbNExUQk7zSxPPls6rlO5VzBhQoa7Ayr22PdRUn0SyZ6o1YrdXucddY6uXdsmYjLK9UmT3Vk8zK-YvYBbdyCsTepfKPrhAdPZXoaRsvJDxDbqZQglvykjPORI5tEaP_EPOQxkBqJCQeWSDuN0rZcLRDxE9YjGrTw6MpwvhTf8fNGtUkHkb2F-Grm3hlRS8cx5-1PFSBJGOonIkugyCCYWDGU2bMm-0w"/>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Budi Santoso</h4>
+<p class="text-xs text-on-surface-variant">Mahasiswa Akhir</p>
+</div>
+</div>
+<div class="flex text-primary mb-stack-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant font-body-md leading-relaxed italic">"Hardcover skripsi saya selesai tepat waktu dan hasilnya sangat rapi. Stafnya sangat membantu saat proses layouting."</p>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container-low p-gutter rounded-xl border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex items-center gap-stack-md mb-stack-md">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a mature professional man in a business suit, looking confident. He is in a high-rise office building with city views blurred in the background. The mood is established and professional, with cool corporate tones and sharp contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD76G7XiF60m9hwHqZ_AAqt9fduSNkl6SSmZ_1XPd2YmOecn9ssqZx9fLZyn5tGPxDbcOpMNdFnAwGJWq2lII8XCHDq5YKhWPsqTY4jpxmI33FT6XqAqmZqkE3GJEJEv1g6yhLVpwKY8CMGlQ6ZA5qT5X7YUjnm_0sSOf92H3iziX9YzVi0LL4AItmBN0_5U9LRgIeZHc2RNvFMIFNiqYGBAKBscPK1V86zBwuqcQgssBMNW_8d7Q6oAg"/>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Anwar Hakim</h4>
+<p class="text-xs text-on-surface-variant">Direktur Operasional</p>
+</div>
+</div>
+<div class="flex text-primary mb-stack-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant font-body-md leading-relaxed italic">"Kebutuhan ATK kantor kami selalu dipenuhi oleh SS Barokah. Produk berkualitas dan pengiriman yang selalu on-time."</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="mt-section-padding-mobile bg-primary p-section-padding-mobile rounded-2xl text-center text-white relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+</div>
+<div class="relative z-10">
+<h2 class="font-headline-xl mb-4">Siap Memulai Proyek Anda?</h2>
+<p class="font-body-lg mb-stack-lg max-w-2xl mx-auto opacity-90">Kunjungi workshop kami hari ini atau hubungi admin untuk estimasi harga cepat dan profesional.</p>
+<div class="flex flex-col md:flex-row justify-center gap-stack-md">
+<button class="px-gutter py-4 bg-white text-primary rounded-xl font-bold hover:bg-secondary-fixed transition-all shadow-lg active:scale-95">WhatsApp Admin</button>
+<button class="px-gutter py-4 bg-transparent border-2 border-white text-white rounded-xl font-bold hover:bg-white/10 transition-all active:scale-95">Lihat Pricelist</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Navigation Footer (BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-base pb-stack-sm pt-base bg-surface dark:bg-on-background border-t border-outline-variant dark:border-on-surface-variant md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">print</span>
+<span class="font-label-sm text-label-sm">Services</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">icecream</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary-fixed dark:text-on-primary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">collections</span>
+<span class="font-label-sm text-label-sm">Gallery</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-sm text-label-sm">Contact</span>
+</div>
+</nav>
+<!-- Simple Desktop Footer -->
+<footer class="bg-surface-container py-stack-lg border-t border-outline-variant mt-section-padding-desktop hidden md:block">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-4 gap-gutter">
+<div class="col-span-2">
+<h3 class="font-display-lg-mobile text-primary font-bold mb-4">SS Barokah</h3>
+<p class="text-on-surface-variant max-w-sm">Premium Printing &amp; Stationery provider based in the heart of the city. We blend traditional craftsmanship with modern technology.</p>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface mb-4">Links</h4>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Catalog</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Price List</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">AICE Store</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface mb-4">Social</h4>
+<ul class="flex gap-4">
+<li class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container cursor-pointer hover:opacity-80"><span class="material-symbols-outlined">brand_family</span></li>
+<li class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container cursor-pointer hover:opacity-80"><span class="material-symbols-outlined">mail</span></li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter mt-stack-lg pt-stack-md border-t border-outline-variant/30 text-center text-on-surface-variant text-xs">
+            © 2024 SS Barokah Printing. All rights reserved. Precision in every pixel.
+        </div>
+</footer>
+<script>
+        // Micro-interactions and animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.masonry-grid > div');
+            
+            // Staggered entrance animation
+            galleryItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    item.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body></html>
